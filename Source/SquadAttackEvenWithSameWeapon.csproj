@@ -1,27 +1,38 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build with -p:RimWorldVersion=1.6 or -p:RimWorldVersion=1.7 (default) -->
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <RimWorldVersion Condition=" '$(RimWorldVersion)' == '' ">1.7</RimWorldVersion>
     <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(RimWorldVersion)' == '1.6' ">
+    <TargetFramework>net472</TargetFramework>
+    <RimWorldRefVersion>1.6.4871</RimWorldRefVersion>
+    <HarmonyVersion>2.3.6</HarmonyVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(RimWorldVersion)' == '1.7' ">
+    <TargetFramework>net10.0</TargetFramework>
+    <RimWorldRefVersion>1.7.5021-unstable</RimWorldRefVersion>
+    <HarmonyVersion>2.4.3</HarmonyVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
     <DebugType>portable</DebugType>
     <DefineConstants>TRACE;DEBUG</DefineConstants>
-    <LangVersion>latest</LangVersion>
     <Optimize>false</Optimize>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
-    <LangVersion>latest</LangVersion>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
     <Optimize>true</Optimize>
-    <OutputPath>..\Assemblies\</OutputPath>
+    <OutputPath>..\$(RimWorldVersion)\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.5.4063" />
-    <PackageReference Include="Lib.Harmony" Version="2.3.3">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldRefVersion)" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
   </ItemGroup>
